@@ -1,0 +1,293 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* ── Header ── */
+.hd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hd-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.hd-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.status-running { background: #14532d30; color: #4ade80; border-color: #16a34a; }
+.status-alarm   { background: #7f1d1d40; color: #f87171; border-color: #dc2626; animation: badge-flash 0.6s infinite; }
+.status-stopped { background: #1e293b;   color: #94a3b8; border-color: #334155; }
+
+@keyframes badge-flash { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dot-running { animation: pulse 1.4s infinite; }
+.dot-alarm   { animation: pulse 0.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ── Alarm Banner ── */
+.alarm-banner {
+  background: #7f1d1d40;
+  border: 1px solid #dc2626;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  color: #f87171;
+  font-weight: 600;
+  font-size: 14px;
+  animation: banner-flash 0.8s infinite;
+}
+@keyframes banner-flash { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+/* ── Metrics Grid ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.metric-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.metric-card.alarm-card {
+  background: #7f1d1d30;
+  border-color: #dc2626;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.metric-icon { font-size: 13px; }
+
+.alarm-dot {
+  margin-left: auto;
+  background: #dc2626;
+  color: white;
+  border-radius: 50%;
+  width: 16px; height: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.metric-value {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  color: #f1f5f9;
+}
+
+.metric-unit {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 3px;
+  margin-bottom: 10px;
+}
+
+.metric-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #334155;
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease, background 0.4s;
+}
+
+/* ── Section Title ── */
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+/* ── Detectors ── */
+.detectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.detector-card {
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.detector-card.ok       { background: #14532d20; border-color: #16a34a; }
+.detector-card.triggered { background: #7f1d1d40; border-color: #dc2626; animation: shake 0.4s; }
+
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)}
+}
+
+.detector-icon { font-size: 28px; margin-bottom: 8px; }
+.detector-name { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+.detector-status { font-size: 13px; font-weight: 600; }
+.status-ok    { color: #4ade80; }
+.status-alert { color: #f87171; }
+
+/* ── Sliders ── */
+.slider-section {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.slider-row:last-child { margin-bottom: 0; }
+
+.slider-label {
+  font-size: 13px;
+  color: #94a3b8;
+  min-width: 180px;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.slider-val {
+  font-size: 13px;
+  font-weight: 500;
+  color: #f1f5f9;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* ── Control Buttons ── */
+.controls-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.ctrl-btn {
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.ctrl-btn:hover   { opacity: 0.85; transform: translateY(-1px); }
+.ctrl-btn:active  { transform: scale(0.97); }
+.ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-start { background: #14532d30; color: #4ade80; border-color: #16a34a; }
+.btn-stop  { background: #7f1d1d30; color: #f87171; border-color: #dc2626; }
+.btn-ack   { background: #78350f30; color: #fbbf24; border-color: #d97706; }
+.btn-test  { background: #1e3a5f30; color: #60a5fa; border-color: #2563eb; }
+
+/* ── Alarm Log ── */
+.alarm-log {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.alarm-entry {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #1e293b;
+  font-size: 13px;
+}
+.alarm-entry:last-child { border-bottom: none; }
+
+.alarm-time {
+  color: #475569;
+  white-space: nowrap;
+  font-size: 12px;
+  min-width: 40px;
+  font-family: monospace;
+}
+
+.alarm-msg.info    { color: #60a5fa; }
+.alarm-msg.danger  { color: #f87171; font-weight: 500; }
+.alarm-msg.warning { color: #fbbf24; }
+
+/* ── Scrollbar ── */
+.alarm-log::-webkit-scrollbar { width: 4px; }
+.alarm-log::-webkit-scrollbar-track { background: #0f1117; }
+.alarm-log::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+  .detectors-grid { grid-template-columns: 1fr; }
+  .slider-label { min-width: 120px; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+}
